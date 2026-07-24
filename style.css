@@ -1,0 +1,132 @@
+/* ===== Reset & Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Courier New', monospace;
+    background: radial-gradient(circle at top, #1a1d29 0%, #0d0f16 70%);
+}
+
+/* ===== Calculator Shell ===== */
+.calculator {
+    width: 340px;
+    background: #171a24;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    border: 1px solid #262a38;
+}
+
+.calculator__brand {
+    color: #5c6178;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+}
+
+/* ===== Display ===== */
+.calculator__display {
+    background: #0d0f16;
+    border-radius: 16px;
+    padding: 20px 18px;
+    margin-bottom: 20px;
+    text-align: right;
+    min-height: 92px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+}
+
+.calculator__expression {
+    color: #5c6178;
+    font-size: 15px;
+    min-height: 18px;
+    white-space: nowrap;
+    overflow-x: auto;
+}
+
+.calculator__result {
+    color: #f5f4f0;
+    font-size: 40px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow-x: auto;
+}
+
+/* ===== Buttons Grid ===== */
+.calculator__buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    border: none;
+    border-radius: 14px;
+    font-size: 18px;
+    font-family: inherit;
+    height: 60px;
+    cursor: pointer;
+    transition: transform 0.08s ease, filter 0.15s ease;
+    color: #f5f4f0;
+}
+
+.btn:active {
+    transform: scale(0.94);
+}
+
+.btn--number {
+    background: #232838;
+}
+.btn--number:hover {
+    filter: brightness(1.2);
+}
+
+.btn--zero {
+    grid-column: span 2;
+}
+
+.btn--function {
+    background: #2e3346;
+    color: #9ba0b8;
+    font-size: 15px;
+}
+.btn--function:hover {
+    filter: brightness(1.25);
+}
+
+.btn--operator {
+    background: #2b2f42;
+    color: #ff8b5e;
+    font-size: 20px;
+}
+.btn--operator:hover {
+    filter: brightness(1.25);
+}
+
+.btn--equals {
+    background: #ff8b5e;
+    color: #171a24;
+    font-weight: 700;
+    grid-column: span 1;
+}
+.btn--equals:hover {
+    filter: brightness(1.1);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 380px) {
+    .calculator {
+        width: 92vw;
+    }
+}
